@@ -1,0 +1,31 @@
+<h1 class="sr"><%= t("tools.clocks.name") %></h1>
+<section class="card clock" id="clock">
+  <div id="face"></div>
+  <p id="today"></p>
+  <p id="drift" class="note"></p>
+  <div class="toolbar center">
+    <div class="switch" id="faces" role="group" aria-label="<%= t(".face") %>">
+      <% %w[digital analog words rings binary].each do |face| %><button type="button" data-value="<%= face %>"><%= t(".#{face}") %></button><% end %>
+    </div>
+    <label class="check"><input type="checkbox" id="twelve"> <%= t(".twelve") %></label>
+    <label class="check"><input type="checkbox" id="seconds"> <%= t(".seconds") %></label>
+    <button type="button" class="button ghost small" id="full"><%= t(".full") %></button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2><%= t(".world") %></h2><p><%= t(".world_about") %></p></div>
+  <form class="toolbar" id="add-city">
+    <input name="city" list="zones" autocomplete="off" aria-label="<%= t(".city") %>" placeholder="<%= t(".city") %>">
+    <button class="button small"><%= t(".add") %></button>
+    <span class="error" role="alert"></span>
+  </form>
+  <datalist id="zones"></datalist>
+  <div class="grid" id="cities"></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2><%= t(".compare") %></h2><p><%= t(".compare_about") %></p></div>
+  <div class="toolbar"><label class="inline"><%= t(".day") %> <input type="date" id="compare-day"></label> <span id="best"></span></div>
+  <div class="scroll"><table class="compare" id="compare"></table></div>
+</section>

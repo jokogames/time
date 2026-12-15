@@ -1,0 +1,132 @@
+# One job per concern so each step shows on its own in the Actions tab.
+# A push to main checks the code; a v* tag also deploys to jokogames.com/time, then publishes a GitHub release.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  lint:
+    name: Lint (RuboCop)
+    runs-on: ubuntu-latest
+    env:
+      RUBOCOP_CACHE_ROOT: tmp/rubocop
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Restore RuboCop cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.RUBOCOP_CACHE_ROOT }}
+          key: rubocop-${{ runner.os }}-${{ hashFiles('.ruby-version', '.rubocop.yml', 'Gemfile.lock') }}
+      - name: RuboCop
+        run: bin/rubocop -f github
+
+  security:
+    name: Security (Brakeman, bundler-audit, importmap)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Brakeman (Rails static analysis)
+        run: bin/brakeman --no-pager
+      - name: bundler-audit (vulnerable gems)
+        run: bin/bundler-audit
+      - name: importmap audit (vulnerable JavaScript packages)
+        run: bin/importmap audit
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Prepare the test database
+        run: bin/rails db:test:prepare
+        env:
+          RAILS_ENV: test
+      - name: Run the tests
+        run: bin/rails test
+        env:
+          RAILS_ENV: test
+
+  javascript:
+    name: JavaScript tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Run the tests
+        run: npm test
+
+  deploy:
+    name: Deploy to jokogames.com/time
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [lint, security, test, javascript]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://jokogames.com/time
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up the SSH key
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "::error::DEPLOY_HOST and DEPLOY_SSH_KEY secrets are required (run deploy/setup-ci.sh)."
+            exit 1
+          fi
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 15 "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+      - name: Install the release on the server
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER || 'root' }}
+        run: bash deploy/deploy.sh --host "$DEPLOY_HOST" --user "$DEPLOY_USER" --key ~/.ssh/deploy_key --version "${GITHUB_REF_NAME#v}"
+      - name: Check the live site
+        run: |
+          curl -fsS -o /dev/null https://jokogames.com/time/up
+          curl -fsS https://jokogames.com/time/now | grep -q '"now"'
+
+  release:
+    name: GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Publish the release (replaced if it already exists)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --latest
+          else
+            gh release create "$TAG" --title "$TAG" --generate-notes --latest
+          fi

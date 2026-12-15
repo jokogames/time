@@ -1,0 +1,20 @@
+<section class="intro home-intro">
+  <div>
+    <h1><%= t("site.name") %></h1>
+    <p class="tagline"><%= t("site.tagline") %></p>
+  </div>
+  <a class="home-clock" href="<%= clocks_path %>"><span id="home-time"></span><small id="home-date"></small></a>
+</section>
+<section class="section">
+  <div class="grid">
+    <% PagesController::TOOLS.each do |tool| %>
+      <a class="card tool" href="<%= public_send("#{tool}_path") %>">
+        <h3><%= icon(tool) %><%= t("tools.#{tool}.name") %></h3>
+        <p><%= t("tools.#{tool}.about") %></p>
+      </a>
+    <% end %>
+  </div>
+</section>
+<section class="section">
+  <div class="card"><h3><%= t("pages.home.keep_title") %></h3><p><%= t("pages.home.keep") %></p></div>
+</section>

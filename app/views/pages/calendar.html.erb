@@ -1,0 +1,35 @@
+<div class="head">
+  <h1 id="title"><%= t("tools.calendar.name") %></h1>
+  <button type="button" class="button" id="new"><%= t("pages.calendar.new") %></button>
+</div>
+<div class="toolbar">
+  <div class="switch" id="views" role="group">
+    <% %w[week month year list wheel].each do |view| %><button type="button" data-value="<%= view %>"><%= t("pages.calendar.#{view}") %></button><% end %>
+  </div>
+  <div class="row">
+    <button type="button" class="button ghost small" id="previous" aria-label="<%= t("pages.calendar.previous") %>">‹</button>
+    <button type="button" class="button ghost small" id="now"><%= t("pages.calendar.today") %></button>
+    <button type="button" class="button ghost small" id="next" aria-label="<%= t("pages.calendar.next") %>">›</button>
+  </div>
+  <label class="check"><input type="checkbox" id="holidays"> <%= t("pages.calendar.holidays") %></label>
+  <label class="check"><input type="checkbox" id="moons"> <%= t("pages.calendar.moons") %></label>
+  <button type="button" class="link" id="export"><%= t("pages.calendar.export") %></button>
+</div>
+<div id="view"></div>
+
+<%= render layout: "dialog", locals: { id: "event", title: t("pages.calendar.edit") } do %>
+  <label><%= t("pages.calendar.title") %><input name="title" maxlength="120"></label>
+  <div class="fields">
+    <label><%= t("pages.calendar.start") %><input type="date" name="start"></label>
+    <label><%= t("pages.calendar.end") %><input type="date" name="end"></label>
+    <label><%= t("pages.calendar.time") %><input type="time" name="time"></label>
+    <label><%= t("pages.calendar.finish") %><input type="time" name="finish"></label>
+  </div>
+  <p class="note"><%= t("pages.calendar.time_hint") %></p>
+  <div class="fields">
+    <label><%= t("pages.calendar.repeat") %><%= select_tag "repeat", options_for_select([ [ t("pages.calendar.never"), "" ] ] + %w[daily weekly monthly yearly].map { |r| [ t("pages.calendar.#{r}"), r ] }), id: nil %></label>
+    <label><%= t("pages.calendar.until") %><input type="date" name="until"></label>
+  </div>
+  <%= color_choice "color" %>
+  <label><%= t("form.notes") %><textarea name="notes" rows="2" maxlength="2000"></textarea></label>
+<% end %>

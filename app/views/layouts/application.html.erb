@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <% tool = action_name if PagesController::TOOLS.include?(action_name) %>
+    <title><%= [ (t("tools.#{tool}.name") if tool), t("site.name"), "Joko Games" ].compact.join(" · ") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= tool ? t("tools.#{tool}.about") : t("site.tagline") %>">
+    <% if current_user %><meta name="player" content="<%= current_user.sub %>"><% end %>
+    <%= csrf_meta_tags %>
+    <link rel="icon" href="/time/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="<%= Rails.configuration.x.joko_shared %>/joko.css">
+    <%= stylesheet_link_tag "application" %>
+    <script src="<%= Rails.configuration.x.joko_shared %>/joko.js"></script>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="joko-page tools" data-page="<%= tool || "home" %>">
+    <header class="site-header" data-joko-header></header>
+
+    <nav class="tools-nav" aria-label="<%= t("site.nav") %>">
+      <div>
+        <%= link_to t("site.name"), home_path, class: "brand", "aria-current": ("page" unless tool) %>
+        <% PagesController::TOOLS.each do |name| %>
+          <%= link_to public_send("#{name}_path"), "aria-current": ("page" if name == tool) do %><%= icon(name) %><%= t("tools.#{name}.name") %><% end %>
+        <% end %>
+      </div>
+    </nav>
+
+    <div id="ringing" role="alert" hidden></div>
+
+    <main>
+      <% flash.each do |type, message| %><p class="flash <%= type %>"><%= message %></p><% end %>
+      <noscript><p class="flash alert"><%= t("site.noscript") %></p></noscript>
+      <%= yield %>
+
+      <div class="keeping">
+        <% if current_user %>
+          <span id="keeping"><%= t("account.synced", name: current_user.username) %></span>
+          <%= button_to t("account.sign_out"), logout_path, method: :delete, class: "link", form: { data: { leave: "sync" } } %>
+          <%= button_to t("account.erase"), erase_path, method: :delete, class: "link", form: { data: { leave: "erase", question: t("account.erase_confirm") } } %>
+        <% else %>
+          <span id="keeping"><%= t("account.local") %></span>
+          <%= button_to t("account.sign_in"), login_path, params: { back: request.path }, class: "link" %>
+        <% end %>
+        <a class="source-link" href="https://github.com/jokogames/time"><%= t("site.source") %></a>
+      </div>
+    </main>
+
+    <footer class="site-footer" data-joko-footer></footer>
+    <script type="application/json" id="texts"><%= raw json_escape(t("js").to_json) %></script>
+  </body>
+</html>

@@ -1,0 +1,276 @@
+en:
+  site:
+    name: Time
+    tagline: "Clocks, alarms, timers, calendars and a personal timeline: everything to keep track of time, in the browser."
+    nav: Tools
+    noscript: "These tools need JavaScript."
+    source: Source code on GitHub
+  tools:
+    clocks: { name: Clocks, about: "A big clock with several faces, times around the world and a meeting hour finder." }
+    alarms: { name: Alarms, about: "One-off or repeated alarms, with snooze, that ring on every page of the site." }
+    timers: { name: Timers, about: "Timers, stopwatch, pomodoro and countdowns." }
+    calendar: { name: Calendar, about: "Your events by week, month or year, as a list or on a wheel." }
+    timeline: { name: Timeline, about: "The timeline of your life: moments, periods, and your life in weeks." }
+    dates: { name: Date maths, about: "Gaps, working days, age, week number, Unix timestamps." }
+  account:
+    local: "Saved in this browser only."
+    sign_in: Sign in to find it all elsewhere
+    synced: "Saved to %{name}'s account."
+    sign_out: Sign out
+    erase: Erase my data
+    erase_confirm: "Erase all your alarms, events and moments from the account and this browser? This cannot be undone."
+    erased: Your data has been erased.
+    failed: "The sign-in did not go through. Please try again."
+  form:
+    save: Save
+    cancel: Cancel
+    remove: Delete
+    label: Name
+    sound: Sound
+    listen: Listen
+    color: Colour
+    notes: Notes
+  sounds: { bell: Bell, beep: Beep, marimba: Marimba, dawn: Dawn }
+  colors: { pink: Pink, cyan: Cyan, lime: Green, orange: Orange, violet: Violet, red: Red }
+  pages:
+    home:
+      open: Open
+      keep_title: Your data stays yours
+      keep: "Without an account, everything stays in this browser. With the Joko Games account, your alarms, events and moments follow you from one device to the next, and you can erase it all whenever you want."
+    clocks:
+      face: Face
+      digital: Digital
+      analog: Hands
+      words: In words
+      rings: Rings
+      binary: Binary
+      twelve: 12-hour
+      seconds: Seconds
+      full: Full screen
+      world: World clocks
+      world_about: "Add a city or a time zone."
+      city: City or time zone
+      add: Add
+      compare: Compare hours
+      compare_about: "Each column is the same instant. The best hours are those when it is daytime for everyone."
+      day: Day
+    alarms:
+      new: New alarm
+      edit: Alarm
+      open: "An alarm rings as long as a tab of the site stays open and the computer is not asleep."
+      notify: Allow notifications
+      time: Time
+      days: Repeat
+      once: "No day ticked: it rings only once."
+    timers:
+      length: Length
+      length_hint: "5, 1:30, 1h30, 90s…"
+      start: Start
+      stopwatch: Stopwatch
+      pomodoro: Pomodoro
+      pomodoro_about: "Work in rounds, with a break after each."
+      work: Work (min)
+      short: Short break (min)
+      long: Long break (min)
+      rounds: Rounds before the long break
+      countdowns: Countdowns
+      new_countdown: New countdown
+      when: Date and time
+    calendar:
+      week: Week
+      month: Month
+      year: Year
+      list: List
+      wheel: Wheel
+      previous: Previous
+      next: Next
+      today: Today
+      new: New event
+      edit: Event
+      holidays: Public holidays (France)
+      moons: Moon phases
+      export: Export (.ics)
+      title: Title
+      start: From
+      end: To
+      time: Starts at
+      finish: Ends at
+      time_hint: "Leave the hours empty for a whole day."
+      repeat: Repeat
+      never: Never
+      daily: Every day
+      weekly: Every week
+      monthly: Every month
+      yearly: Every year
+      until: Until
+    timeline:
+      new: Add a moment
+      edit: Moment
+      line: Timeline
+      weeks: My life in weeks
+      list: List
+      zoom_in: Zoom in
+      zoom_out: Zoom out
+      fit: See all
+      hint: "Drag to move, Ctrl + wheel or pinch to zoom, click a moment to change it."
+      birth: Date of birth
+      export: Export
+      import: Import
+      image: Picture (.svg)
+      title: Title
+      start: Date or start
+      end: End
+      date_hint: "A year is enough: 1998, 09/2004 or 14/07/2004 (day first). Leave the end empty for a moment."
+      now: Still going on
+      category: Category
+    dates:
+      from: From
+      to: To
+      day: Day
+      gap: Gap between two dates
+      add: Add a duration
+      years: Years
+      months: Months
+      days: Days
+      workdays: Working days
+      workdays_add: Add working days
+      count: Number of days
+      holidays: Without public holidays (France)
+      age: Age
+      birth: Date of birth
+      week: Week number
+      unix: Unix timestamp
+      timestamp: Seconds or milliseconds
+      now: Now
+  categories:
+    life: Life
+    family: Family
+    studies: Studies
+    work: Work
+    home: Home
+    travel: Travel
+    health: Health
+    hobby: Hobbies
+    other: Other
+  js:
+    edit: Edit
+    remove: Delete
+    today: Today
+    sync:
+      kept: Saved just now.
+      failed: "Server out of reach: your changes stay in this browser for now."
+      full: "The browser's storage is full: the last change is not saved."
+    ring:
+      alarm: Alarm
+      timer: Timer done
+      countdown: It's time
+      pomodoro: Pomodoro
+      stop: Stop
+      snooze: 5 more minutes
+    clocks:
+      week: "Week %{week}, day %{day} of the year"
+      exact: Your clock is on time.
+      ahead: "Your clock is %{seconds} s ahead."
+      behind: "Your clock is %{seconds} s behind."
+      here: Here
+      same: Same time
+      hours: "%{offset} h"
+      tomorrow: tomorrow
+      yesterday: yesterday
+      unknown: "Unknown city or time zone. Pick one from the list."
+      already: Already in the list.
+      best: "Good hours here: %{hours}."
+      no_best: "No hour suits everyone between 8 am and 8 pm."
+      rings: { second: Minute, minute: Hour, hour: Day, week: Week, month: Month, year: Year }
+    alarms:
+      empty: No alarm yet.
+      once: Once
+      every_day: Every day
+      weekdays: Weekdays
+      weekend: Weekends
+      "off": "Off"
+      in: "Rings in %{time}"
+      snoozed: "Snoozed, rings in %{time}"
+      toggle: "Turn %{label} on"
+      need_time: Set a time.
+      notify_on: Notifications allowed.
+      notify_off: "Notifications blocked by the browser."
+    timers:
+      timer: Timer
+      empty: No timer.
+      start: Start
+      pause: Pause
+      resume: Resume
+      reset: Reset
+      more: "+1 min"
+      lap: Lap
+      laps: { number: Lap, lap: Lap time, total: Total }
+      bad_length: "Length not understood. Try 5, 1:30 or 1h30."
+      work: Work
+      short: Short break
+      long: Long break
+      over_work: "Round done, time for a break"
+      over_short: "Break over, back to work"
+      over_long: "Long break over, back to work"
+      rounds: { one: "%{count} round done", other: "%{count} rounds done" }
+      no_countdown: No countdown.
+      need_when: Give a name and a date.
+      past: "%{time} ago"
+    units:
+      years: { one: "%{count} year", other: "%{count} years" }
+      months: { one: "%{count} month", other: "%{count} months" }
+      weeks: { one: "%{count} week", other: "%{count} weeks" }
+      days: { one: "%{count} day", other: "%{count} days" }
+      hours: { one: "%{count} h", other: "%{count} h" }
+      minutes: { one: "%{count} min", other: "%{count} min" }
+      seconds: { one: "%{count} s", other: "%{count} s" }
+      workdays: { one: "%{count} working day", other: "%{count} working days" }
+      soon: less than a minute
+      and: " and "
+    calendar:
+      week: "Week %{week}"
+      week_short: W
+      week_of: "Week %{week}, %{from} – %{to}"
+      all_day: All day
+      more: "+%{count}"
+      new_on: "New event on %{day}"
+      empty: No event in the next twelve months.
+      need_title: Give it a title.
+      bad_dates: "The end must come after the start."
+      elapsed: "%{percent} of the year"
+      left: { one: "%{count} day left", other: "%{count} days left" }
+      count: { one: "%{count} event", other: "%{count} events" }
+      moons: [New moon, First quarter, Full moon, Last quarter]
+    holidays:
+      new_year: New Year's Day
+      easter_monday: Easter Monday
+      labour: Labour Day
+      victory: Victory in Europe Day
+      ascension: Ascension Day
+      whit_monday: Whit Monday
+      bastille: Bastille Day
+      assumption: Assumption Day
+      all_saints: All Saints' Day
+      armistice: Armistice Day
+      christmas: Christmas Day
+    timeline:
+      empty: "Your timeline is empty. Add a birth, studies, a trip…"
+      now: now
+      need_title: Give it a title.
+      bad_start: "Date not understood. Try 1998, 09/2004 or 14/07/2004."
+      bad_end: "End not understood, or before the start."
+      need_birth: "Set your date of birth to see your life, one square a week."
+      week: "%{age}, week of %{day}"
+      lived: "%{weeks} lived. One row a year, one square a week, over 90 years."
+      imported: { one: "%{count} moment imported.", other: "%{count} moments imported." }
+      bad_file: "This file is not a timeline exported from here."
+    dates:
+      incomplete: Fill the dates in.
+      or: "or %{list}"
+      born: "%{age}. Next birthday in %{left}, on a %{weekday}."
+      birthday: "%{age}. Happy birthday!"
+      not_born: "This date is in the future."
+      week: "Week %{week} of %{year}, from %{from} to %{to}."
+      year: "Day %{day} of the year, %{left} left. %{year} has %{weeks} weeks."
+      bad_stamp: Number not understood.
+      seconds: "Now: %{stamp}"

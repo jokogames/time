@@ -1,0 +1,16 @@
+<div class="head">
+  <h1><%= t("tools.alarms.name") %></h1>
+  <button type="button" class="button" id="new"><%= t("pages.alarms.new") %></button>
+</div>
+<div class="notice"><p><%= t("pages.alarms.open") %></p><button type="button" class="button ghost small" id="notify" hidden><%= t("pages.alarms.notify") %></button><span id="notify-state"></span></div>
+<div class="grid" id="alarms"></div>
+
+<%= render layout: "dialog", locals: { id: "alarm", title: t("pages.alarms.edit") } do %>
+  <label><%= t("pages.alarms.time") %><input type="time" name="time" class="big"></label>
+  <label><%= t("form.label") %><input name="label" maxlength="80"></label>
+  <fieldset class="days"><legend><%= t("pages.alarms.days") %></legend>
+    <% weekday_names.each do |n, name| %><label><input type="checkbox" name="days" value="<%= n %>"><span><%= name %></span></label><% end %>
+  </fieldset>
+  <p class="note"><%= t("pages.alarms.once") %></p>
+  <%= sound_choice %>
+<% end %>

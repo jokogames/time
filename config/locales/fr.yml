@@ -1,0 +1,276 @@
+fr:
+  site:
+    name: Time
+    tagline: "Horloges, réveils, minuteurs, calendriers et frise personnelle : tout pour suivre le temps, dans le navigateur."
+    nav: Outils
+    noscript: "Ces outils ont besoin de JavaScript."
+    source: Code source sur GitHub
+  tools:
+    clocks: { name: Horloges, about: "Une grande horloge à plusieurs cadrans, les heures du monde et un comparateur de créneaux." }
+    alarms: { name: Réveils, about: "Des réveils ponctuels ou répétés, avec report, qui sonnent sur toutes les pages du site." }
+    timers: { name: Minuteurs, about: "Minuteurs, chronomètre, pomodoro et comptes à rebours." }
+    calendar: { name: Calendrier, about: "Vos événements à la semaine, au mois, à l'année, en liste ou sur une roue." }
+    timeline: { name: Frise, about: "La frise de votre vie : moments, périodes, et votre vie en semaines." }
+    dates: { name: Calculs, about: "Écarts, jours ouvrés, âge, numéro de semaine, horodatage Unix." }
+  account:
+    local: "Enregistré dans ce navigateur seulement."
+    sign_in: Se connecter pour tout retrouver ailleurs
+    synced: "Enregistré sur le compte de %{name}."
+    sign_out: Se déconnecter
+    erase: Effacer mes données
+    erase_confirm: "Effacer du compte et de ce navigateur tous vos réveils, événements et moments ? C'est définitif."
+    erased: Vos données ont été effacées.
+    failed: "La connexion n'a pas abouti. Réessayez."
+  form:
+    save: Enregistrer
+    cancel: Annuler
+    remove: Supprimer
+    label: Nom
+    sound: Sonnerie
+    listen: Écouter
+    color: Couleur
+    notes: Notes
+  sounds: { bell: Cloche, beep: Bip, marimba: Marimba, dawn: Aurore }
+  colors: { pink: Rose, cyan: Cyan, lime: Vert, orange: Orange, violet: Violet, red: Rouge }
+  pages:
+    home:
+      open: Ouvrir
+      keep_title: Vos données restent à vous
+      keep: "Sans compte, tout reste dans ce navigateur. Avec le compte Joko Games, vos réveils, événements et moments vous suivent d'un appareil à l'autre, et vous pouvez tout effacer quand vous voulez."
+    clocks:
+      face: Cadran
+      digital: Numérique
+      analog: Aiguilles
+      words: En lettres
+      rings: Anneaux
+      binary: Binaire
+      twelve: 12 heures
+      seconds: Secondes
+      full: Plein écran
+      world: Heures du monde
+      world_about: "Ajoutez une ville ou un fuseau horaire."
+      city: Ville ou fuseau
+      add: Ajouter
+      compare: Comparer les heures
+      compare_about: "Chaque colonne est un même instant. Les meilleures heures sont celles où tout le monde est en journée."
+      day: Jour
+    alarms:
+      new: Nouveau réveil
+      edit: Réveil
+      open: "Un réveil sonne tant qu'un onglet du site reste ouvert et que l'ordinateur n'est pas en veille."
+      notify: Autoriser les notifications
+      time: Heure
+      days: Répéter
+      once: "Aucun jour coché : il sonne une seule fois."
+    timers:
+      length: Durée
+      length_hint: "5, 1:30, 1h30, 90s…"
+      start: Démarrer
+      stopwatch: Chronomètre
+      pomodoro: Pomodoro
+      pomodoro_about: "Travaillez par tranches, avec une pause entre chacune."
+      work: Travail (min)
+      short: Pause courte (min)
+      long: Pause longue (min)
+      rounds: Tranches avant la pause longue
+      countdowns: Comptes à rebours
+      new_countdown: Nouveau compte à rebours
+      when: Date et heure
+    calendar:
+      week: Semaine
+      month: Mois
+      year: Année
+      list: Liste
+      wheel: Roue
+      previous: Précédent
+      next: Suivant
+      today: Aujourd'hui
+      new: Nouvel événement
+      edit: Événement
+      holidays: Jours fériés (France)
+      moons: Phases de la lune
+      export: Exporter (.ics)
+      title: Titre
+      start: Du
+      end: Au
+      time: De
+      finish: À
+      time_hint: "Laissez les heures vides pour la journée entière."
+      repeat: Répéter
+      never: Jamais
+      daily: Tous les jours
+      weekly: Toutes les semaines
+      monthly: Tous les mois
+      yearly: Tous les ans
+      until: Jusqu'au
+    timeline:
+      new: Ajouter un moment
+      edit: Moment
+      line: Frise
+      weeks: Ma vie en semaines
+      list: Liste
+      zoom_in: Zoomer
+      zoom_out: Dézoomer
+      fit: Tout voir
+      hint: "Glissez pour vous déplacer, Ctrl + molette ou pincement pour zoomer, cliquez sur un moment pour le modifier."
+      birth: Date de naissance
+      export: Exporter
+      import: Importer
+      image: Image (.svg)
+      title: Titre
+      start: Date ou début
+      end: Fin
+      date_hint: "Une année suffit : 1998, 09/2004 ou 14/07/2004. Laissez la fin vide pour un moment."
+      now: Toujours en cours
+      category: Catégorie
+    dates:
+      from: Du
+      to: Au
+      day: Jour
+      gap: Écart entre deux dates
+      add: Ajouter une durée
+      years: Années
+      months: Mois
+      days: Jours
+      workdays: Jours ouvrés
+      workdays_add: Ajouter des jours ouvrés
+      count: Nombre de jours
+      holidays: Sans les jours fériés (France)
+      age: Âge
+      birth: Date de naissance
+      week: Numéro de semaine
+      unix: Horodatage Unix
+      timestamp: Secondes ou millisecondes
+      now: Maintenant
+  categories:
+    life: Vie
+    family: Famille
+    studies: Études
+    work: Travail
+    home: Logement
+    travel: Voyages
+    health: Santé
+    hobby: Loisirs
+    other: Autre
+  js:
+    edit: Modifier
+    remove: Supprimer
+    today: Aujourd'hui
+    sync:
+      kept: Enregistré à l'instant.
+      failed: "Serveur injoignable : vos changements restent dans ce navigateur en attendant."
+      full: "Le stockage du navigateur est plein : le dernier changement n'est pas enregistré."
+    ring:
+      alarm: Réveil
+      timer: Minuteur terminé
+      countdown: C'est le moment
+      pomodoro: Pomodoro
+      stop: Arrêter
+      snooze: Encore 5 minutes
+    clocks:
+      week: "Semaine %{week}, jour %{day} de l'année"
+      exact: Votre horloge est à l'heure.
+      ahead: "Votre horloge avance de %{seconds} s."
+      behind: "Votre horloge retarde de %{seconds} s."
+      here: Ici
+      same: Même heure
+      hours: "%{offset} h"
+      tomorrow: demain
+      yesterday: hier
+      unknown: "Ville ou fuseau inconnu. Choisissez dans la liste."
+      already: Déjà dans la liste.
+      best: "Bonnes heures ici : %{hours}."
+      no_best: "Aucune heure ne convient à tout le monde entre 8 h et 20 h."
+      rings: { second: Minute, minute: Heure, hour: Jour, week: Semaine, month: Mois, year: Année }
+    alarms:
+      empty: Aucun réveil pour l'instant.
+      once: Une fois
+      every_day: Tous les jours
+      weekdays: En semaine
+      weekend: Le week-end
+      "off": Arrêté
+      in: "Sonne dans %{time}"
+      snoozed: "Reporté, sonne dans %{time}"
+      toggle: "Activer %{label}"
+      need_time: Indiquez une heure.
+      notify_on: Notifications autorisées.
+      notify_off: "Notifications bloquées par le navigateur."
+    timers:
+      timer: Minuteur
+      empty: Aucun minuteur.
+      start: Démarrer
+      pause: Pause
+      resume: Reprendre
+      reset: Remettre à zéro
+      more: "+1 min"
+      lap: Tour
+      laps: { number: Tour, lap: Temps du tour, total: Total }
+      bad_length: "Durée non comprise. Essayez 5, 1:30 ou 1h30."
+      work: Travail
+      short: Pause courte
+      long: Pause longue
+      over_work: "Tranche terminée, place à la pause"
+      over_short: "Pause terminée, au travail"
+      over_long: "Longue pause terminée, au travail"
+      rounds: { one: "%{count} tranche terminée", other: "%{count} tranches terminées" }
+      no_countdown: Aucun compte à rebours.
+      need_when: Indiquez un nom et une date.
+      past: "Passé depuis %{time}"
+    units:
+      years: { one: "%{count} an", other: "%{count} ans" }
+      months: { one: "%{count} mois", other: "%{count} mois" }
+      weeks: { one: "%{count} semaine", other: "%{count} semaines" }
+      days: { one: "%{count} jour", other: "%{count} jours" }
+      hours: { one: "%{count} h", other: "%{count} h" }
+      minutes: { one: "%{count} min", other: "%{count} min" }
+      seconds: { one: "%{count} s", other: "%{count} s" }
+      workdays: { one: "%{count} jour ouvré", other: "%{count} jours ouvrés" }
+      soon: moins d'une minute
+      and: " et "
+    calendar:
+      week: "Semaine %{week}"
+      week_short: S
+      week_of: "Semaine %{week}, %{from} – %{to}"
+      all_day: Journée
+      more: "+%{count}"
+      new_on: "Nouvel événement le %{day}"
+      empty: Aucun événement dans les douze prochains mois.
+      need_title: Donnez un titre.
+      bad_dates: "La fin doit suivre le début."
+      elapsed: "%{percent} de l'année"
+      left: { one: "%{count} jour restant", other: "%{count} jours restants" }
+      count: { one: "%{count} événement", other: "%{count} événements" }
+      moons: [Nouvelle lune, Premier quartier, Pleine lune, Dernier quartier]
+    holidays:
+      new_year: Jour de l'an
+      easter_monday: Lundi de Pâques
+      labour: Fête du Travail
+      victory: Victoire 1945
+      ascension: Ascension
+      whit_monday: Lundi de Pentecôte
+      bastille: Fête nationale
+      assumption: Assomption
+      all_saints: Toussaint
+      armistice: Armistice 1918
+      christmas: Noël
+    timeline:
+      empty: "Votre frise est vide. Ajoutez une naissance, des études, un voyage…"
+      now: en cours
+      need_title: Donnez un titre.
+      bad_start: "Date non comprise. Essayez 1998, 09/2004 ou 14/07/2004."
+      bad_end: "Fin non comprise, ou avant le début."
+      need_birth: "Indiquez votre date de naissance pour voir votre vie, une case par semaine."
+      week: "%{age}, semaine du %{day}"
+      lived: "%{weeks} vécues. Une ligne par année, une case par semaine, sur 90 ans."
+      imported: { one: "%{count} moment importé.", other: "%{count} moments importés." }
+      bad_file: "Ce fichier n'est pas une frise exportée d'ici."
+    dates:
+      incomplete: Remplissez les dates.
+      or: "soit %{list}"
+      born: "%{age}. Prochain anniversaire dans %{left}, un %{weekday}."
+      birthday: "%{age}. Bon anniversaire !"
+      not_born: "Cette date est dans le futur."
+      week: "Semaine %{week} de %{year}, du %{from} au %{to}."
+      year: "Jour %{day} de l'année, %{left} restants. %{year} compte %{weeks} semaines."
+      bad_stamp: Nombre non compris.
+      seconds: "Maintenant : %{stamp}"

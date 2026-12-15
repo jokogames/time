@@ -1,0 +1,14 @@
+<%# locals: (id:, title:) -%>
+<dialog id="<%= id %>">
+  <form method="dialog" novalidate>
+    <h2><%= title %></h2>
+    <%= yield %>
+    <p class="error" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="link danger" data-remove><%= t("form.remove") %></button>
+      <span class="grow"></span>
+      <button type="button" class="button ghost" data-cancel><%= t("form.cancel") %></button>
+      <button class="button"><%= t("form.save") %></button>
+    </div>
+  </form>
+</dialog>

@@ -1,0 +1,27 @@
+<h1><%= t("tools.dates.name") %></h1>
+<div class="grid sums">
+  <form class="card" data-sum="gap"><h2><%= t(".gap") %></h2>
+    <div class="fields"><label><%= t(".from") %><input type="date" name="from"></label><label><%= t(".to") %><input type="date" name="to"></label></div>
+    <output></output></form>
+  <form class="card" data-sum="add"><h2><%= t(".add") %></h2>
+    <label><%= t(".day") %><input type="date" name="from"></label>
+    <div class="fields three"><% %w[years months days].each do |unit| %><label><%= t(".#{unit}") %><input type="number" name="<%= unit %>" value="0" min="-5000" max="5000"></label><% end %></div>
+    <output></output></form>
+  <form class="card" data-sum="workdays"><h2><%= t(".workdays") %></h2>
+    <div class="fields"><label><%= t(".from") %><input type="date" name="from"></label><label><%= t(".to") %><input type="date" name="to"></label></div>
+    <label class="check"><input type="checkbox" name="holidays" checked> <%= t(".holidays") %></label>
+    <output></output></form>
+  <form class="card" data-sum="workdays_add"><h2><%= t(".workdays_add") %></h2>
+    <div class="fields"><label><%= t(".day") %><input type="date" name="from"></label><label><%= t(".count") %><input type="number" name="count" value="10" min="-2000" max="2000"></label></div>
+    <label class="check"><input type="checkbox" name="holidays" checked> <%= t(".holidays") %></label>
+    <output></output></form>
+  <form class="card" data-sum="age"><h2><%= t(".age") %></h2>
+    <label><%= t(".birth") %><input type="date" name="birth"></label>
+    <output></output></form>
+  <form class="card" data-sum="week"><h2><%= t(".week") %></h2>
+    <label><%= t(".day") %><input type="date" name="from"></label>
+    <output></output></form>
+  <form class="card" data-sum="unix"><h2><%= t(".unix") %></h2>
+    <label><%= t(".timestamp") %><span class="row"><input name="stamp" inputmode="numeric" autocomplete="off"><button type="button" class="button ghost small" id="stamp-now"><%= t(".now") %></button></span></label>
+    <output></output><p class="note" id="stamp"></p></form>
+</div>

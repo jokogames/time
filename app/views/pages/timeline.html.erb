@@ -1,0 +1,34 @@
+<div class="head">
+  <h1><%= t("tools.timeline.name") %></h1>
+  <button type="button" class="button" id="new"><%= t("pages.timeline.new") %></button>
+</div>
+<div class="toolbar">
+  <div class="switch" id="views" role="group">
+    <% %w[line weeks list].each do |view| %><button type="button" data-value="<%= view %>"><%= t("pages.timeline.#{view}") %></button><% end %>
+  </div>
+  <div class="row" id="zoom">
+    <button type="button" class="button ghost small" id="zoom-out" aria-label="<%= t("pages.timeline.zoom_out") %>">−</button>
+    <button type="button" class="button ghost small" id="zoom-in" aria-label="<%= t("pages.timeline.zoom_in") %>">+</button>
+    <button type="button" class="button ghost small" id="fit"><%= t("pages.timeline.fit") %></button>
+  </div>
+  <label class="inline" id="birth-field"><%= t("pages.timeline.birth") %> <input type="date" id="birth"></label>
+  <span class="grow"></span>
+  <button type="button" class="link" id="image"><%= t("pages.timeline.image") %></button>
+  <button type="button" class="link" id="export"><%= t("pages.timeline.export") %></button>
+  <label class="link"><%= t("pages.timeline.import") %><input type="file" id="import" accept=".json,application/json" class="sr"></label>
+</div>
+<p id="message" role="status"></p>
+<div id="filters" class="toolbar"></div>
+<div id="view" data-hint="<%= t("pages.timeline.hint") %>"></div>
+
+<%= render layout: "dialog", locals: { id: "moment", title: t("pages.timeline.edit") } do %>
+  <label><%= t("pages.timeline.title") %><input name="title" maxlength="120"></label>
+  <div class="fields">
+    <label><%= t("pages.timeline.start") %><input name="start" autocomplete="off"></label>
+    <label><%= t("pages.timeline.end") %><input name="end" autocomplete="off"></label>
+  </div>
+  <label class="check"><input type="checkbox" name="now"> <%= t("pages.timeline.now") %></label>
+  <p class="note"><%= t("pages.timeline.date_hint") %></p>
+  <label><%= t("pages.timeline.category") %><%= select_tag "category", options_for_select(ApplicationHelper::CATEGORIES.map { |c| [ t("categories.#{c}"), c ] }), id: nil %></label>
+  <label><%= t("form.notes") %><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+<% end %>

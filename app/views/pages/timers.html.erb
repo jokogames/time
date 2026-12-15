@@ -1,0 +1,43 @@
+<h1><%= t("tools.timers.name") %></h1>
+<section class="section first">
+  <div class="toolbar" id="presets"></div>
+  <form class="toolbar" id="add-timer">
+    <label><%= t("pages.timers.length") %><input name="duration" placeholder="<%= t("pages.timers.length_hint") %>" autocomplete="off" size="14"></label>
+    <label><%= t("form.label") %><input name="label" maxlength="80" autocomplete="off"></label>
+    <%= sound_choice %>
+    <button class="button"><%= t("pages.timers.start") %></button>
+    <span class="error" role="alert"></span>
+  </form>
+  <div class="grid" id="timers"></div>
+</section>
+
+<section class="section two">
+  <div class="card">
+    <h2><%= t("pages.timers.stopwatch") %></h2>
+    <div class="count" id="watch">00:00.00</div>
+    <div class="toolbar center" id="watch-actions"></div>
+    <table class="laps" id="laps"></table>
+  </div>
+  <div class="card">
+    <h2><%= t("pages.timers.pomodoro") %></h2>
+    <p><%= t("pages.timers.pomodoro_about") %></p>
+    <div id="pomodoro"></div>
+    <div class="toolbar center" id="pomodoro-actions"></div>
+    <form class="fields" id="pomodoro-settings">
+      <% { work: 180, short: 60, long: 120, rounds: 12 }.each do |name, max| %>
+        <label><%= t("pages.timers.#{name}") %><input type="number" name="<%= name %>" min="1" max="<%= max %>"></label>
+      <% end %>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="head"><h2><%= t("pages.timers.countdowns") %></h2><button type="button" class="button small" id="new-countdown"><%= t("pages.timers.new_countdown") %></button></div>
+  <div class="grid" id="countdowns"></div>
+</section>
+
+<%= render layout: "dialog", locals: { id: "countdown", title: t("pages.timers.countdowns") } do %>
+  <label><%= t("form.label") %><input name="label" maxlength="80"></label>
+  <label><%= t("pages.timers.when") %><input type="datetime-local" name="when"></label>
+  <%= color_choice "color" %>
+<% end %>

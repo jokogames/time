@@ -1,0 +1,7 @@
+{
+  "name": "time",
+  "private": true,
+  "type": "module",
+  "imports": { "#lib/*": "./app/javascript/lib/*.js" },
+  "scripts": { "test": "node --test test/javascript/*.test.js" }
+}
