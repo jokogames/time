@@ -20,7 +20,7 @@ function add(entry) {
   setLocal("ringing", [...others, { ...entry, since: Date.now() }])
   if (window.Notification?.permission === "granted") {
     try {
-      const note = new Notification(entry.label, { body: t(`ring.${entry.kind}`), icon: "/time/icon.svg", tag: entry.id })
+      const note = new Notification(entry.label, { body: t(`ring.${entry.kind}`), icon: "/time/favicon.svg", tag: entry.id })
       note.onclick = () => {
         window.focus()
         note.close()

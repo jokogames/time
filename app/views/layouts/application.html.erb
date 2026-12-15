@@ -7,7 +7,7 @@
     <meta name="description" content="<%= tool ? t("tools.#{tool}.about") : t("site.tagline") %>">
     <% if current_user %><meta name="player" content="<%= current_user.sub %>"><% end %>
     <%= csrf_meta_tags %>
-    <link rel="icon" href="/time/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/time/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="<%= Rails.configuration.x.joko_shared %>/joko.css">
     <%= stylesheet_link_tag "application" %>
     <script src="<%= Rails.configuration.x.joko_shared %>/joko.js"></script>
