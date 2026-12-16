@@ -22,10 +22,5 @@ module JokoTime
     # The whole site lives under /time on jokogames.com: the routes are scoped there, and so are the
     # assets, so Apache only has one path to hand over and nothing changes between here and there.
     config.assets.prefix = "/time/assets"
-
-    # The site's shared header, footer and look (jokogames-com, SharedController). Away from
-    # jokogames.com they are loaded from it.
-    local = !Rails.env.production? || ENV["JOKO_LOCAL"] == "1"
-    config.x.joko_shared = local ? "https://jokogames.com/shared" : "/shared"
   end
 end

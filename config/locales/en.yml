@@ -5,6 +5,9 @@ en:
     nav: Tools
     noscript: "These tools need JavaScript."
     source: Source code on GitHub
+    language: Language
+    light: Light
+    lights: { auto: "By the hour", day: Day, night: Night }
   tools:
     clocks: { name: Clocks, about: "A big clock with several faces, times around the world and a meeting hour finder." }
     alarms: { name: Alarms, about: "One-off or repeated alarms, with snooze, that ring on every page of the site." }
@@ -31,12 +34,16 @@ en:
     color: Colour
     notes: Notes
   sounds: { bell: Bell, beep: Beep, marimba: Marimba, dawn: Dawn }
-  colors: { pink: Pink, cyan: Cyan, lime: Green, orange: Orange, violet: Violet, red: Red }
+  colors: { pink: Pink, cyan: Blue, lime: Green, orange: Orange, violet: Violet, red: Red }
   pages:
     home:
-      open: Open
+      passed: "What has already passed"
+      day: Day
+      week: Week
+      month: Month
+      year: Year
       keep_title: Your data stays yours
-      keep: "Without an account, everything stays in this browser. With the Joko Games account, your alarms, events and moments follow you from one device to the next, and you can erase it all whenever you want."
+      keep: "Without an account, everything stays in this browser. With a jokogames.com account, your alarms, events and moments follow you from one device to the next, and you can erase it all whenever you want."
     clocks:
       face: Face
       digital: Digital
@@ -153,6 +160,8 @@ en:
     hobby: Hobbies
     other: Other
   js:
+    home:
+      left: "%{hours} h %{minutes} left today"
     edit: Edit
     remove: Delete
     today: Today

@@ -1,20 +1,35 @@
-<section class="intro home-intro">
-  <div>
-    <h1><%= t("site.name") %></h1>
-    <p class="tagline"><%= t("site.tagline") %></p>
-  </div>
-  <a class="home-clock" href="<%= clocks_path %>"><span id="home-time"></span><small id="home-date"></small></a>
+<% content_for :scene do %>
+  <%# A landscape in greys: the sun by day, the moon by night, where the hour puts them. %>
+  <section class="scene" id="scene">
+    <svg class="star" id="star" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48"/><path/></svg>
+    <svg class="hills" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="h1" d="M0 210C130 170 210 120 330 130S520 200 640 180 820 70 950 90s190 110 310 100 230-70 340-60V475H0Z"/>
+      <path class="h2" d="M0 270c120-20 200-70 320-60s180 80 300 80 210-90 340-100 220 80 330 85 210-45 310-35V475H0Z"/>
+      <path class="h3" d="M0 300c90 10 180 50 300 50s230-80 360-85 230 85 360 90 180-60 300-65 190 30 280 45V475H0Z"/>
+      <path class="h4" d="M0 385c140-35 260-40 390-15s240 45 380 25 250-65 390-60 290 55 440 40V475H0Z"/>
+      <path class="h5" d="M0 420c200 25 360 40 560 28s330-38 520-36 360 30 520 22V500H0Z"/>
+    </svg>
+    <div class="hour">
+      <h1 class="sr"><%= t("site.name") %></h1>
+      <a href="<%= clocks_path %>" id="home-time" aria-label="<%= t("tools.clocks.name") %>">00:00</a>
+      <span class="minute" aria-hidden="true"><i id="minute"></i></span>
+      <p id="home-date"></p>
+      <p id="home-left"></p>
+    </div>
+  </section>
+<% end %>
+
+<section class="passed">
+  <h2><%= t("pages.home.passed") %></h2>
+  <% %w[day week month year].each do |span| %>
+    <div><span><%= t("pages.home.#{span}") %></span><i><b data-span="<%= span %>"></b></i><output data-share="<%= span %>"></output></div>
+  <% end %>
 </section>
-<section class="section">
-  <div class="grid">
-    <% PagesController::TOOLS.each do |tool| %>
-      <a class="card tool" href="<%= public_send("#{tool}_path") %>">
-        <h3><%= icon(tool) %><%= t("tools.#{tool}.name") %></h3>
-        <p><%= t("tools.#{tool}.about") %></p>
-      </a>
-    <% end %>
-  </div>
-</section>
-<section class="section">
-  <div class="card"><h3><%= t("pages.home.keep_title") %></h3><p><%= t("pages.home.keep") %></p></div>
-</section>
+
+<nav class="ways" aria-label="<%= t("site.nav") %>">
+  <% PagesController::TOOLS.each do |tool| %>
+    <a href="<%= public_send("#{tool}_path") %>"><%= icon(tool) %><h2><%= t("tools.#{tool}.name") %></h2><p><%= t("tools.#{tool}.about") %></p></a>
+  <% end %>
+</nav>
+
+<section class="yours"><h2><%= t("pages.home.keep_title") %></h2><p><%= t("pages.home.keep") %></p></section>

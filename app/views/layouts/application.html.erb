@@ -2,37 +2,52 @@
 <html lang="<%= I18n.locale %>">
   <head>
     <% tool = action_name if PagesController::TOOLS.include?(action_name) %>
-    <title><%= [ (t("tools.#{tool}.name") if tool), t("site.name"), "Joko Games" ].compact.join(" · ") %></title>
+    <title><%= [ (t("tools.#{tool}.name") if tool), t("site.name") ].compact.join(" · ") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<%= tool ? t("tools.#{tool}.about") : t("site.tagline") %>">
     <% if current_user %><meta name="player" content="<%= current_user.sub %>"><% end %>
     <%= csrf_meta_tags %>
     <link rel="icon" href="/time/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="<%= Rails.configuration.x.joko_shared %>/joko.css">
+    <%# Day or night, before anything is drawn: by the visitor's hour, unless they chose one. %>
+    <%= javascript_tag nonce: true do %>
+      window.setLight = () => {
+        let chosen = null
+        try { chosen = localStorage.getItem("time:light") } catch {}
+        const hour = new Date().getHours()
+        document.documentElement.dataset.light = chosen || (hour >= 7 && hour < 19 ? "day" : "night")
+        return chosen || "auto"
+      }
+      setLight()
+    <% end %>
     <%= stylesheet_link_tag "application" %>
-    <script src="<%= Rails.configuration.x.joko_shared %>/joko.js"></script>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="joko-page tools" data-page="<%= tool || "home" %>">
-    <header class="site-header" data-joko-header></header>
-
-    <nav class="tools-nav" aria-label="<%= t("site.nav") %>">
-      <div>
-        <%= link_to t("site.name"), home_path, class: "brand", "aria-current": ("page" unless tool) %>
+  <body class="time" data-page="<%= tool || "home" %>">
+    <header class="top">
+      <%= link_to t("site.name"), home_path, class: "name", "aria-current": ("page" unless tool) %>
+      <nav aria-label="<%= t("site.nav") %>">
         <% PagesController::TOOLS.each do |name| %>
-          <%= link_to public_send("#{name}_path"), "aria-current": ("page" if name == tool) do %><%= icon(name) %><%= t("tools.#{name}.name") %><% end %>
+          <%= link_to t("tools.#{name}.name"), public_send("#{name}_path"), "aria-current": ("page" if name == tool) %>
+        <% end %>
+      </nav>
+      <div class="lang" role="group" aria-label="<%= t("site.language") %>">
+        <% { en: "English", fr: "Français" }.each do |code, name| %>
+          <button type="button" lang="<%= code %>" data-lang="<%= code %>" aria-label="<%= name %>" aria-pressed="<%= I18n.locale == code %>"><%= code.upcase %></button>
         <% end %>
       </div>
-    </nav>
+    </header>
 
     <div id="ringing" role="alert" hidden></div>
 
+    <%= yield :scene %>
     <main>
       <% flash.each do |type, message| %><p class="flash <%= type %>"><%= message %></p><% end %>
       <noscript><p class="flash alert"><%= t("site.noscript") %></p></noscript>
       <%= yield %>
+    </main>
 
+    <footer class="foot">
       <div class="keeping">
         <% if current_user %>
           <span id="keeping"><%= t("account.synced", name: current_user.username) %></span>
@@ -42,11 +57,12 @@
           <span id="keeping"><%= t("account.local") %></span>
           <%= button_to t("account.sign_in"), login_path, params: { back: request.path }, class: "link" %>
         <% end %>
-        <a class="source-link" href="https://github.com/jokogames/time"><%= t("site.source") %></a>
       </div>
-    </main>
-
-    <footer class="site-footer" data-joko-footer></footer>
+      <label class="light"><%= t("site.light") %>
+        <%= select_tag "light", options_for_select(%w[auto day night].map { |l| [ t("site.lights.#{l}"), l ] }), autocomplete: "off" %>
+      </label>
+      <a href="https://github.com/jokogames/time"><%= t("site.source") %></a>
+    </footer>
     <script type="application/json" id="texts"><%= raw json_escape(t("js").to_json) %></script>
   </body>
 </html>

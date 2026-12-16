@@ -31,7 +31,9 @@ Rails 8.1 and SQLite, JavaScript modules without a build step. Rails draws the p
 `app/javascript/lib/`. `lib/store.js` keeps the visitor's things in localStorage and exchanges their
 changes with `POST /time/sync` (`User#exchange`): the latest edit of each thing wins.
 
-The header, the footer and the look come from jokogames.com (`/shared/joko.js`, `/shared/joko.css`).
+The site has a look of its own, in shades of grey, and loads nothing from the rest of jokogames.com:
+pale by day, dark by night, with a landscape on the home page where the sun and the moon follow the
+hour. All colours are at the top of `app/assets/stylesheets/application.css`.
 Sign-in is OpenID Connect with jokogames.com, as the public client `time` (`JokoAccount`).
 
 ## Release

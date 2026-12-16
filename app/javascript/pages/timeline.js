@@ -245,7 +245,7 @@ $("#image").onclick = () => {
     const style = getComputedStyle(node)
     for (const name of ["fill", "stroke", "stroke-width", "stroke-dasharray", "font", "opacity"]) to[i].style.setProperty(name, style.getPropertyValue(name))
   })
-  copy.prepend(s("rect", { width: "100%", height: "100%", fill: "#0b0b14" }))
+  copy.prepend(s("rect", { width: "100%", height: "100%", fill: getComputedStyle(document.body).backgroundColor }))
   download("timeline.svg", "image/svg+xml", new XMLSerializer().serializeToString(copy))
 }
 

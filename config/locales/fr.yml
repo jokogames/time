@@ -5,6 +5,9 @@ fr:
     nav: Outils
     noscript: "Ces outils ont besoin de JavaScript."
     source: Code source sur GitHub
+    language: Langue
+    light: Lumière
+    lights: { auto: "Selon l'heure", day: Jour, night: Nuit }
   tools:
     clocks: { name: Horloges, about: "Une grande horloge à plusieurs cadrans, les heures du monde et un comparateur de créneaux." }
     alarms: { name: Réveils, about: "Des réveils ponctuels ou répétés, avec report, qui sonnent sur toutes les pages du site." }
@@ -31,12 +34,16 @@ fr:
     color: Couleur
     notes: Notes
   sounds: { bell: Cloche, beep: Bip, marimba: Marimba, dawn: Aurore }
-  colors: { pink: Rose, cyan: Cyan, lime: Vert, orange: Orange, violet: Violet, red: Rouge }
+  colors: { pink: Rose, cyan: Bleu, lime: Vert, orange: Orange, violet: Violet, red: Rouge }
   pages:
     home:
-      open: Ouvrir
+      passed: "Ce qui est déjà passé"
+      day: Jour
+      week: Semaine
+      month: Mois
+      year: Année
       keep_title: Vos données restent à vous
-      keep: "Sans compte, tout reste dans ce navigateur. Avec le compte Joko Games, vos réveils, événements et moments vous suivent d'un appareil à l'autre, et vous pouvez tout effacer quand vous voulez."
+      keep: "Sans compte, tout reste dans ce navigateur. Avec un compte jokogames.com, vos réveils, événements et moments vous suivent d'un appareil à l'autre, et vous pouvez tout effacer quand vous voulez."
     clocks:
       face: Cadran
       digital: Numérique
@@ -153,6 +160,8 @@ fr:
     hobby: Loisirs
     other: Autre
   js:
+    home:
+      left: "Il reste %{hours} h %{minutes} aujourd'hui"
     edit: Modifier
     remove: Supprimer
     today: Aujourd'hui

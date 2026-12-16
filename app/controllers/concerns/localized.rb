@@ -1,5 +1,5 @@
-# Picks the language of each request as the rest of jokogames.com does: the visitor's choice (the
-# `locale` cookie set by the FR/EN switch of the header), then the browser's languages, then English.
+# Picks the language of each request: the visitor's choice (the `locale` cookie set by the EN/FR
+# switch at the top), then the browser's languages, then English.
 module Localized
   extend ActiveSupport::Concern
 

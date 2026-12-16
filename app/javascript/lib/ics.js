@@ -24,7 +24,7 @@ function folded(line) {
 
 export function calendarFile(events, stamp = new Date()) {
   const now = `${stamp.toISOString().slice(0, 19).replace(/[-:]/g, "")}Z`
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Joko Games//Time//EN"]
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Time//Time//EN"]
   for (const event of events) {
     const end = event.end || event.start
     lines.push("BEGIN:VEVENT", `UID:${event.id}@jokogames.com`, `DTSTAMP:${now}`, `SUMMARY:${escape(event.title)}`)
