@@ -8,7 +8,7 @@ gem "puma", ">= 5.0"
 # JavaScript modules without a build step
 gem "importmap-rails"
 # Checks the ID tokens of the Joko Games sign-in
-gem "jwt", "~> 3.1"
+gem "jwt", "~> 3.5"
 gem "rails-i18n", "~> 8.1"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
