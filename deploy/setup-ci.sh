@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# One-time setup, run by hand from Git Bash: gives the CI of jokogames/time a deploy key of
+# One-time setup, run by hand from Git Bash: gives the CI of jokogames/time-utilities a deploy key of
 # its own and its secrets. Needs gh (logged in) and SSH access to root@jokogames.com with your usual key.
 #
 #   bash deploy/setup-ci.sh
 set -euo pipefail
 
-REPO=jokogames/time
+REPO=jokogames/time-utilities
 HOST=jokogames.com
 KEY="$HOME/.ssh/joko-time-ci"
 

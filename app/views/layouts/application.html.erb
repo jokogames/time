@@ -61,7 +61,7 @@
       <label class="light"><%= t("site.light") %>
         <%= select_tag "light", options_for_select(%w[auto day night].map { |l| [ t("site.lights.#{l}"), l ] }), autocomplete: "off" %>
       </label>
-      <a href="https://github.com/jokogames/time"><%= t("site.source") %></a>
+      <a href="https://github.com/jokogames/time-utilities"><%= t("site.source") %></a>
     </footer>
     <script type="application/json" id="texts"><%= raw json_escape(t("js").to_json) %></script>
   </body>
